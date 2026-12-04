@@ -56,3 +56,21 @@ function revealLinkedNote() {
 }
 window.addEventListener('hashchange',revealLinkedNote);
 revealLinkedNote();
+// Load anonymous visit statistics after the page has finished loading.
+// The site token is a public identifier, not an account access credential.
+if (location.hostname === 'leela-padala.github.io') {
+  const loadVisitCounter = () => {
+    const beacon = document.createElement('script');
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.type = 'module';
+    beacon.async = true;
+    beacon.dataset.cfBeacon = JSON.stringify({token:'9683fdd92c38409f9f4b51ec1737687c'});
+    document.head.append(beacon);
+  };
+  const scheduleVisitCounter = () => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(loadVisitCounter,{timeout:2000});
+    else window.setTimeout(loadVisitCounter,0);
+  };
+  if (document.readyState === 'complete') scheduleVisitCounter();
+  else window.addEventListener('load',scheduleVisitCounter,{once:true});
+}
