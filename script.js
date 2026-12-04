@@ -1,66 +1,58 @@
 'use strict';
-// Only the visitor's display preference is saved, locally on their device.
+// The only stored setting is the visitor's appearance preference.
 const themeChoice = document.querySelector('#theme-choice');
 const deviceTheme = window.matchMedia('(prefers-color-scheme: dark)');
 let chosenTheme = 'system';
-try {
-  const saved = localStorage.getItem('leela-portfolio-theme');
-  if (saved === 'light' || saved === 'dark') chosenTheme = saved;
-} catch (_) { /* The control still works when browser storage is unavailable. */ }
+try { const saved = localStorage.getItem('leela-portfolio-theme'); if (saved === 'light' || saved === 'dark') chosenTheme = saved; } catch (_) { /* Storage is optional. */ }
 function applyTheme() {
   const dark = chosenTheme === 'dark' || (chosenTheme === 'system' && deviceTheme.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#191b1e' : '#fcfcfc';
+  const color = document.querySelector('meta[name="theme-color"]');
+  if (color) color.content = dark ? '#1c2521' : '#f7f8f5';
 }
-themeChoice.value = chosenTheme;
-themeChoice.disabled = false;
-themeChoice.addEventListener('change', () => {
-  chosenTheme = themeChoice.value;
-  try {
-    if (chosenTheme === 'system') localStorage.removeItem('leela-portfolio-theme');
-    else localStorage.setItem('leela-portfolio-theme', chosenTheme);
-  } catch (_) { /* Do not block the rest of the portfolio. */ }
-  applyTheme();
-});
-deviceTheme.addEventListener('change', () => {
-  if (chosenTheme === 'system') applyTheme();
-});
+if (themeChoice) {
+  themeChoice.value = chosenTheme;
+  themeChoice.disabled = false;
+  themeChoice.addEventListener('change', () => {
+    chosenTheme = themeChoice.value;
+    try { if (chosenTheme === 'system') localStorage.removeItem('leela-portfolio-theme'); else localStorage.setItem('leela-portfolio-theme', chosenTheme); } catch (_) { /* A blocked preference never prevents navigation. */ }
+    applyTheme();
+  });
+}
+deviceTheme.addEventListener('change', () => { if (chosenTheme === 'system') applyTheme(); });
 applyTheme();
-
-// Illustrative, fixed examples. This does not invoke the private Python project.
+// These fixed illustrations do not run the private SOC Log Analyzer.
 const examples = {
-  failures: {
-    rows: [['09:41:02','demo.alex','failed'],['09:41:18','demo.alex','failed'],['09:41:36','demo.alex','failed'],['09:42:04','demo.alex','failed']],
-    note: 'One account has four failed logins in about a minute. I would check where they came from and whether an old password or a scheduled task could explain them.'
-  },
-  spray: {
-    rows: [['09:41:02','demo.alex','failed'],['09:41:18','demo.sam','failed'],['09:41:36','demo.jules','failed'],['09:42:04','demo.robin','failed']],
-    note: 'Several accounts have failed logins close together. I would check whether they came from the same source. Someone may be trying one password across many accounts.'
-  },
-  success: {
-    rows: [['09:41:02','demo.alex','failed'],['09:41:18','demo.alex','failed'],['09:41:36','demo.alex','failed'],['09:42:04','demo.alex','success']],
-    note: 'A login succeeds after three failures. I would check the source, device, and extra sign-in checks to see whether the user corrected a password or someone else got in.'
-  }
+  failures: { rows:[['09:41:02','demo.alex','failed'],['09:41:18','demo.alex','failed'],['09:41:36','demo.alex','failed'],['09:42:04','demo.alex','failed']], note:'One account has four failed logins in about a minute. I would check the source and whether an old password or a scheduled task could explain them.' },
+  spray: { rows:[['09:41:02','demo.alex','failed'],['09:41:18','demo.sam','failed'],['09:41:36','demo.jules','failed'],['09:42:04','demo.robin','failed']], note:'Several accounts have failed logins close together. I would check whether they came from the same source before treating this as possible password spraying.' },
+  success: { rows:[['09:41:02','demo.alex','failed'],['09:41:18','demo.alex','failed'],['09:41:36','demo.alex','failed'],['09:42:04','demo.alex','success']], note:'A login succeeds after three failures. I would compare the source, device and MFA activity with the user’s usual behavior before deciding whether to escalate it.' }
 };
 const patternButtons = document.querySelectorAll('[data-pattern]');
+if (patternButtons.length && document.querySelector('#log-rows') && document.querySelector('#pattern-note')) {
+  document.querySelector('.pattern-buttons').hidden = false;
+  const instructions = document.querySelector('.example-instructions');
+  if (instructions) instructions.hidden = false;
+}
 patternButtons.forEach(button => button.addEventListener('click', () => {
   const example = examples[button.dataset.pattern];
-  if (!example) return;
+  const tableBody = document.querySelector('#log-rows');
+  const note = document.querySelector('#pattern-note');
+  if (!example || !tableBody || !note) return;
   patternButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  const rows = example.rows.map(values => {
+  tableBody.replaceChildren(...example.rows.map(values => {
     const row = document.createElement('tr');
-    values.forEach((value,index) => {
-      const cell = document.createElement('td');
-      if (index === 2) {
-        const badge = document.createElement('span');
-        badge.className = value === 'success' ? 'success' : 'failure';
-        badge.textContent = value;
-        cell.append(badge);
-      } else cell.textContent = value;
-      row.append(cell);
-    });
+    values.forEach((value,index) => { const cell = document.createElement('td'); if (index === 2) { const result = document.createElement('span'); result.className = value === 'success' ? 'success' : 'failure'; result.textContent = value; cell.append(result); } else cell.textContent = value; row.append(cell); });
     return row;
-  });
-  document.querySelector('#log-rows').replaceChildren(...rows);
-  document.querySelector('#pattern-note').textContent = example.note;
+  }));
+  note.textContent = example.note;
 }));
+// Preserve links into sections that were previously expanded by default.
+function revealLinkedNote() {
+  if (!location.hash) return;
+  let target;
+  try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) { return; }
+  if (!target) return;
+  for (let parent = target.parentElement; parent; parent = parent.parentElement) if (parent instanceof HTMLDetailsElement) parent.open = true;
+}
+window.addEventListener('hashchange',revealLinkedNote);
+revealLinkedNote();

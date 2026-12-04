@@ -1,19 +1,23 @@
-# Leela Padala — Portfolio
+# Leela Padala's portfolio
 
-My cybersecurity background, recent open-source work, and Python projects.
+[Visit the portfolio](https://leela-padala.github.io/)
 
-**[Visit the portfolio →](https://leela-padala.github.io/)**
+My security experience, selected open-source work, independent Python project and credentials. The page starts with a short introduction and work history. Project details and the illustrative login walkthrough can be expanded when useful.
 
-Built with HTML, CSS, and JavaScript. Includes light and dark themes, an illustrative login-log walkthrough, and layouts for phones and larger screens.
+Built with plain HTML, CSS and JavaScript. No build step, external font request, account or sign-in is needed to read it. Light and dark appearance preferences work locally. The existing certificate files and public project links are preserved.
 
-Recent work includes Azure App Service and SQL inventory fixes in Prowler, plus contributions to pySigma and Sigma. PR statuses were checked on October 18, 2026. The SOC Log Analyzer is a private practice project; the on-page examples use synthetic events.
-
-To view it locally:
+To preview:
 
 ```sh
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. Edit `index.html` for content, `styles.css` for the layout, and `script.js` for the theme and sample logs.
+Open `http://localhost:8000`. Content is in `index.html`, presentation in `styles.css`, and appearance/example controls in `script.js`.
 
-The Newsreader font is hosted locally under `assets/fonts/`; its SIL Open Font License is included there. The site has no build step or runtime dependencies.
+Contribution statuses were checked on December 3, 2026. Prowler PRs 13074, 13042 and 13031 and pySigma PR 597 were merged. Prowler PRs 13072 and 13029 and Sigma PR 6445 were open at that check. The linked pull requests remain the source for current status. These contributions are separate from employment.
+
+The SOC Log Analyzer is a private independent project. Its on-page examples use invented records and do not execute the private tool. The notebooks are supporting coursework and analysis exercises.
+
+There is no website analytics service configured. The appearance preference stored in the browser does not count visitors. Repository traffic in GitHub Insights measures visits to the repository, not visits to this GitHub Pages website. Daily site visits need a separately configured analytics service and can only be measured after collection starts.
+
+The earlier Newsreader font files and their license remain in `assets/fonts/` for preservation; the current design uses device fonts.
