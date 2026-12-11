@@ -1,0 +1,3 @@
+# Fictional signing metadata for the inventory exercise.
+signature_algorithm = "RS256"
+manifest_digest = "SHA-256"

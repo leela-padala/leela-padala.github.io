@@ -1,0 +1,4 @@
+{
+  "owner": "Payments integrations",
+  "supported_tls_groups": ["X25519"]
+}
