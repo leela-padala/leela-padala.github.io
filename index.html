@@ -69,6 +69,20 @@
         <p class="demo-intro">These invented records illustrate authentication activity. They are not output from the private tool.</p><p class="example-instructions" hidden>Choose a pattern to see the events and the next checks.</p><div class="pattern-buttons" role="group" aria-label="Authentication examples" hidden><button type="button" data-pattern="failures" aria-pressed="true">Repeated failures</button><button type="button" data-pattern="spray" aria-pressed="false">Several accounts</button><button type="button" data-pattern="success" aria-pressed="false">Then a success</button></div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Illustrative authentication events"><table><caption>Example authentication events</caption><thead><tr><th scope="col">Time</th><th scope="col">Account</th><th scope="col">Result</th></tr></thead><tbody id="log-rows"><tr><td>09:41:02</td><td>demo.alex</td><td><span class="failure">failed</span></td></tr><tr><td>09:41:18</td><td>demo.alex</td><td><span class="failure">failed</span></td></tr><tr><td>09:41:36</td><td>demo.alex</td><td><span class="failure">failed</span></td></tr><tr><td>09:42:04</td><td>demo.alex</td><td><span class="failure">failed</span></td></tr></tbody></table></div><div class="analyst-note" aria-live="polite" aria-atomic="true"><h4>What I would check next</h4><p id="pattern-note">One account has four failed logins in about a minute. I would check the source and whether an old password or a scheduled task could explain them.</p></div>
       </div></details></article>
+      <article class="work-entry" id="pqc-lab" aria-labelledby="pqc-lab-title">
+        <div class="work-description">
+          <p class="work-context">Reference lab · Synthetic payments service</p>
+          <h3 id="pqc-lab-title">Hybrid TLS migration and crypto inventory</h3>
+          <p>A reproducible lab shows how a payments service can test post-quantum TLS, support classical-only clients during a pilot, and verify rollback. A sample inventory tracks RSA and elliptic-curve references and distinguishes source findings from runtime evidence.</p>
+          <details><summary>See the verified reference tests</summary>
+            <p>The AI-assisted reference run passed five OpenSSL cases and a separate Open Quantum Safe demo. It used a test RSA certificate to show the difference between server authentication and hybrid key establishment.</p>
+          </details>
+        </div>
+        <ul class="evidence-list" aria-label="Post-quantum TLS lab materials">
+          <li><a href="projects/post-quantum-tls/Leela_Post_Quantum_TLS_Lab.zip" download>Download the runnable lab</a></li>
+          <li><a href="https://github.com/leela-padala/leela-padala.github.io/tree/main/projects/post-quantum-tls" target="_blank" rel="noopener noreferrer">Read the source, results and rollout guide<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </article>
       <details class="notebook-disclosure"><summary>Earlier Python notebooks</summary><div class="notebooks">
         <article><h3>Data Analysis Project</h3><p>Data cleaning, grouped summaries and bootstrap exercises, with setup notes for the required inputs.</p><a class="text-link" href="https://github.com/leela-padala/Data_Analysis_Project" target="_blank" rel="noopener noreferrer">View Data Analysis Project<span class="sr-only"> (opens in a new tab)</span></a></article>
         <article><h3>Data Science Assignment</h3><p>Exploratory student-performance charts and comparisons, with documented data requirements and interpretation limits.</p><a class="text-link" href="https://github.com/leela-padala/Data_Science_Assignment" target="_blank" rel="noopener noreferrer">View Data Science Assignment<span class="sr-only"> (opens in a new tab)</span></a></article>
