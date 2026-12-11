@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!lab.py
+!discover.py
+!inventory.csv
+!OBSERVATIONS_TEMPLATE.md
+!sample-code/
+!sample-code/**
+!oqs_demo.c
